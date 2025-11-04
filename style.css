@@ -229,6 +229,55 @@ nav a.active::after {
     border: 2px solid #fffacd;
   }
 }
+/* Navigation Button Press Feedback */
+nav a:active {
+  background-color: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 0 16px #fffacd, 0 0 6px #fffacd inset;
+  transform: scale(0.98);
+  transition: all 0.2s ease;
+}
+
+/* Active + Hover Consistency */
+nav a.active:hover {
+  background-color: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 0 16px #fffacd, 0 0 6px #fffacd inset;
+  transform: translateY(-2px) scale(1.02);
+}
+
+/* Mobile Tap Feedback */
+@media (max-width: 1024px) {
+  nav#main-nav a:active {
+    background-color: rgba(255, 255, 255, 0.25);
+    box-shadow: 0 0 16px #fffacd, 0 0 6px #fffacd inset;
+    transform: scale(0.97);
+  }
+
+  nav#main-nav a:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 0 12px #fffacd;
+    transform: translateY(-2px);
+  }
+
+  nav#main-nav a.active:hover {
+    box-shadow: 0 0 16px #fffacd, 0 0 6px #fffacd inset;
+    transform: scale(1.02);
+  }
+}
+@keyframes pulseGlow {
+  0% {
+    box-shadow: 0 0 6px #fffacd;
+  }
+  50% {
+    box-shadow: 0 0 16px #fffacd;
+  }
+  100% {
+    box-shadow: 0 0 6px #fffacd;
+  }
+}
+
+nav a.active {
+  animation: pulseGlow 2s infinite;
+}
 
 /* Slide In Menu Animation */
 @keyframes slideInMenu {
